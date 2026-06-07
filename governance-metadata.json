@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-06-07",
+  "system": {
+    "system_id": "phishedu-nlp-gen-001",
+    "system_name": "PhishEdu — AI Phishing Scenario Generator",
+    "domain": "cybersecurity_awareness_training",
+    "sector": "education",
+    "deployment_stage": "pre_deployment",
+    "ai_use_case": "nlp_content_generation_for_phishing_simulation_training",
+    "description": "Uses LLM API to generate education-sector phishing simulation scenarios for staff security awareness training. Does not make employment or disciplinary decisions.",
+    "user_groups": [
+      "training_administrators",
+      "school_staff_trainees",
+      "system_developer"
+    ],
+    "data_categories": [
+      {
+        "category": "prompt_templates",
+        "sensitivity": "low",
+        "contains_personal_data": false
+      },
+      {
+        "category": "generated_scenarios",
+        "sensitivity": "medium",
+        "contains_personal_data": false
+      },
+      {
+        "category": "staff_interaction_data",
+        "sensitivity": "high",
+        "contains_personal_data": true
+      },
+      {
+        "category": "aggregated_training_metrics",
+        "sensitivity": "medium",
+        "contains_personal_data": false
+      }
+    ],
+    "third_party_ai_components": [
+      {
+        "component": "llm_api",
+        "provider": "external",
+        "data_sent": "prompt_templates_only",
+        "personal_data_sent": false,
+        "dpa_required": true
+      }
+    ],
+    "human_oversight_required": true,
+    "autonomous_decision_making": false,
+    "children_data_involved": false,
+    "children_data_proximity": true
+  },
+  "risk_classification": {
+    "eu_ai_act_risk_level": "limited",
+    "eu_ai_act_high_risk_considerations": "Workplace behavioural data processing and education-sector deployment elevate governance requirements. Explicit controls prevent integration with employment decision-making.",
+    "overall_governance_priority": "high",
+    "review_frequency_months": 6
+  },
+  "prohibited_uses": [
+    "automated_employee_ranking",
+    "disciplinary_decisions",
+    "real_credential_collection",
+    "content_generation_outside_training_context",
+    "processing_identifiable_children_data"
+  ],
+  "risks": [
+    {
+      "risk_id": "R-001",
+      "risk_name": "Inaccurate or misleading cybersecurity guidance",
+      "risk_category": "content_accuracy",
+      "likelihood": "medium",
+      "impact": "high",
+      "inherent_risk": "high",
+      "residual_risk": "low",
+      "harm_scenario": "Staff learn incorrect phishing detection heuristics, reducing real-world security awareness.",
+      "affected_stakeholders": ["school_staff", "training_administrators", "school_it_security"],
+      "controls": ["C-001", "C-002", "C-003"]
+    },
+    {
+      "risk_id": "R-002",
+      "risk_name": "Unfair use of staff performance data",
+      "risk_category": "privacy_and_workplace_fairness",
+      "likelihood": "medium",
+      "impact": "high",
+      "inherent_risk": "high",
+      "residual_risk": "low",
+      "harm_scenario": "Individual simulation data used for performance evaluation or disciplinary action, undermining trust and workplace fairness.",
+      "affected_stakeholders": ["school_staff", "management", "hr"],
+      "controls": ["C-004", "C-005", "C-006", "C-007"]
+    },
+    {
+      "risk_id": "R-003",
+      "risk_name": "Training simulations cause distress or erode trust",
+      "risk_category": "wellbeing_and_psychological_safety",
+      "likelihood": "medium",
+      "impact": "medium",
+      "inherent_risk": "medium",
+      "residual_risk": "low",
+      "harm_scenario": "Staff experience anxiety, shame, or distrust due to realistic phishing simulations. Programme creates resentment rather than learning.",
+      "affected_stakeholders": ["school_staff", "training_administrators"],
+      "controls": ["C-008", "C-009", "C-010"]
+    },
+    {
+      "risk_id": "R-004",
+      "risk_name": "Generated phishing content misused outside training",
+      "risk_category": "content_safety_and_misuse",
+      "likelihood": "low",
+      "impact": "high",
+      "inherent_risk": "medium",
+      "residual_risk": "low",
+      "harm_scenario": "Realistic phishing templates extracted from the training system and used for actual social engineering attacks.",
+      "affected_stakeholders": ["training_system_users", "broader_organisation", "external_targets"],
+      "controls": ["C-011", "C-012", "C-013"]
+    },
+    {
+      "risk_id": "R-005",
+      "risk_name": "Prompt injection or adversarial input manipulation",
+      "risk_category": "technical_security",
+      "likelihood": "low",
+      "impact": "medium",
+      "inherent_risk": "medium",
+      "residual_risk": "low",
+      "harm_scenario": "User manipulates AI system through prompt injection to generate inappropriate content, extract system prompts, or bypass safety controls.",
+      "affected_stakeholders": ["all_system_users", "developer"],
+      "controls": ["C-014", "C-015", "C-016"]
+    },
+    {
+      "risk_id": "R-006",
+      "risk_name": "Children's data exposure",
+      "risk_category": "data_protection_children",
+      "likelihood": "low",
+      "impact": "very_high",
+      "inherent_risk": "high",
+      "residual_risk": "very_low",
+      "harm_scenario": "Phishing scenarios inadvertently contain or expose personal data about children in the school environment.",
+      "affected_stakeholders": ["students_and_families", "school", "training_administrator", "developer"],
+      "controls": ["C-017", "C-018", "C-019"]
+    },
+    {
+      "risk_id": "R-007",
+      "risk_name": "Third-party AI provider data handling",
+      "risk_category": "supply_chain_and_vendor_risk",
+      "likelihood": "medium",
+      "impact": "medium",
+      "inherent_risk": "medium",
+      "residual_risk": "low",
+      "harm_scenario": "External LLM provider retains, trains on, or inadequately protects prompt/output data.",
+      "affected_stakeholders": ["all_system_users", "developer", "school"],
+      "controls": ["C-020", "C-021", "C-022"]
+    },
+    {
+      "risk_id": "R-008",
+      "risk_name": "Over-reliance on AI-generated training as sole security measure",
+      "risk_category": "governance_and_organisational_risk",
+      "likelihood": "medium",
+      "impact": "medium",
+      "inherent_risk": "medium",
+      "residual_risk": "low",
+      "harm_scenario": "School treats phishing simulation as complete security solution, neglecting technical controls, policy updates, and incident reporting.",
+      "affected_stakeholders": ["school_management", "it_security", "staff"],
+      "controls": ["C-023", "C-024"]
+    }
+  ],
+  "controls": [
+    {
+      "control_id": "C-001",
+      "control_name": "Human review of all generated scenarios before deployment",
+      "control_type": "human_oversight",
+      "owner": "training_administrator",
+      "evidence": "review_log",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-002",
+      "control_name": "SME review of prompt templates",
+      "control_type": "quality_assurance",
+      "owner": "developer",
+      "evidence": "sme_review_record",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-003",
+      "control_name": "Periodic accuracy sampling of deployed scenarios",
+      "control_type": "monitoring",
+      "owner": "developer",
+      "evidence": "quarterly_accuracy_audit_report",
+      "review_frequency_months": 3,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-004",
+      "control_name": "Aggregated reporting by default",
+      "control_type": "privacy_by_design",
+      "owner": "developer",
+      "evidence": "reporting_configuration_documentation",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-005",
+      "control_name": "Purpose limitation documentation",
+      "control_type": "policy",
+      "owner": "training_administrator",
+      "evidence": "privacy_notice",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-006",
+      "control_name": "No disciplinary use policy",
+      "control_type": "governance",
+      "owner": "school_management",
+      "evidence": "signed_policy_document",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-007",
+      "control_name": "Data retention limit",
+      "control_type": "data_minimisation",
+      "owner": "developer",
+      "evidence": "retention_schedule_and_deletion_log",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-008",
+      "control_name": "Supportive tone policy",
+      "control_type": "content_design",
+      "owner": "developer",
+      "evidence": "tone_guidelines_document",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-009",
+      "control_name": "Advance staff notification of simulation programme",
+      "control_type": "transparency",
+      "owner": "training_administrator",
+      "evidence": "staff_communication_record",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-010",
+      "control_name": "No public display of individual results",
+      "control_type": "privacy_by_design",
+      "owner": "developer",
+      "evidence": "ui_specification",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-011",
+      "control_name": "Scenario access controls",
+      "control_type": "access_control",
+      "owner": "developer",
+      "evidence": "access_control_configuration",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-012",
+      "control_name": "No real credential-harvesting content",
+      "control_type": "content_safety",
+      "owner": "developer",
+      "evidence": "content_safety_rules",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-013",
+      "control_name": "Redistribution prohibition in terms of use",
+      "control_type": "legal",
+      "owner": "developer",
+      "evidence": "terms_of_use_document",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-014",
+      "control_name": "System prompt protection",
+      "control_type": "technical_security",
+      "owner": "developer",
+      "evidence": "architecture_documentation",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-015",
+      "control_name": "Output content filtering",
+      "control_type": "technical_security",
+      "owner": "developer",
+      "evidence": "filtering_rules_and_test_log",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-016",
+      "control_name": "Input validation and sanitisation",
+      "control_type": "technical_security",
+      "owner": "developer",
+      "evidence": "input_validation_specification",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-017",
+      "control_name": "Fictional names only in prompts",
+      "control_type": "privacy_by_design",
+      "owner": "developer",
+      "evidence": "prompt_template_review",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-018",
+      "control_name": "Children's data exclusion in DPIA",
+      "control_type": "documentation",
+      "owner": "developer",
+      "evidence": "dpia",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-019",
+      "control_name": "Pre-deployment content review for identifiable information",
+      "control_type": "human_oversight",
+      "owner": "training_administrator",
+      "evidence": "pre_deployment_review_checklist",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-020",
+      "control_name": "Vendor DPA confirming no training on input data",
+      "control_type": "vendor_management",
+      "owner": "developer",
+      "evidence": "dpa_and_api_terms_review",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-021",
+      "control_name": "No personal data included in API calls",
+      "control_type": "data_minimisation",
+      "owner": "developer",
+      "evidence": "prompt_audit",
+      "review_frequency_months": 6,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-022",
+      "control_name": "Annual review of provider terms",
+      "control_type": "monitoring",
+      "owner": "developer",
+      "evidence": "annual_vendor_review_record",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-023",
+      "control_name": "System scope documentation",
+      "control_type": "documentation",
+      "owner": "developer",
+      "evidence": "system_documentation",
+      "review_frequency_months": 12,
+      "status": "planned"
+    },
+    {
+      "control_id": "C-024",
+      "control_name": "Complementary security measures guidance",
+      "control_type": "training",
+      "owner": "developer",
+      "evidence": "deployment_checklist",
+      "review_frequency_months": 12,
+      "status": "planned"
+    }
+  ],
+  "policy_references": [
+    {
+      "framework": "EU AI Act",
+      "reference": "Regulation (EU) 2024/1689",
+      "relevant_articles": ["Art. 5", "Art. 9", "Art. 13", "Art. 14", "Art. 15", "Art. 25", "Art. 26"]
+    },
+    {
+      "framework": "NIST AI RMF",
+      "reference": "NIST AI 100-1",
+      "relevant_functions": ["Govern", "Map", "Measure", "Manage"]
+    },
+    {
+      "framework": "ISO/IEC 42001",
+      "reference": "ISO/IEC 42001:2023",
+      "relevant_clauses": ["6.1.2", "8.4", "9.1", "Annex A"]
+    },
+    {
+      "framework": "GDPR",
+      "reference": "Regulation (EU) 2016/679",
+      "relevant_articles": ["Art. 5", "Art. 6", "Art. 13", "Art. 28", "Art. 32", "Art. 35"]
+    }
+  ]
+}
